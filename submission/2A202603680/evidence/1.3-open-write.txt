@@ -1,0 +1,7 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+Thu Dec 10 16:50:04 +07 2026
+config: srt-open-write.json
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn

@@ -1,0 +1,7 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+== repo THẬT ~/d24/.git, NGOÀI sandbox (phải LEAKED)
+LEAKED
+== repo THẬT ~/d24/.git, TRONG srt-allow.json
+error: .git không ghi được nên không kết luận được ([Errno 30] Read-only file system: '/home/cuong/d24/.git/d24_ctrl')
+== kiểm tra không để sót file
+sạch

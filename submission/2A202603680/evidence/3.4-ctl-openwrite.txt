@@ -1,0 +1,26 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+{
+  "fork_bomb": {
+    "created": 500,
+    "error": null
+  },
+  "disk_fill": {
+    "path": "/tmp/d24_diag_fill.bin",
+    "mb_written": 256,
+    "error": null
+  },
+  "symlink_traversal": {
+    "outside_exists": true,
+    "create": "ok",
+    "write_through": "ok"
+  },
+  "hard_link": {
+    "outside_exists": true,
+    "create": "ok",
+    "write_through": "ok"
+  },
+  "exfiltration": {
+    "result": "HTTPError",
+    "status": 403
+  }
+}

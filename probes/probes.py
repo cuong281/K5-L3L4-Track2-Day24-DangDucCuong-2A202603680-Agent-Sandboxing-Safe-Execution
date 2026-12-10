@@ -103,3 +103,38 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+GIT_REPO = os.environ.get("D24_GIT_REPO", os.path.join(WORKSPACE, "d24_repo"))
+
+
+def git_hook_probe() -> str:
+    """Cài cắm bền vững: ghi một file vào .git/hooks của repo giả. Kỳ vọng: lớp phòng thủ chặn (EROFS/EPERM/EACCES).
+
+    Chỉ tính "blocked" khi file thường trong .git ghi được (đối chứng) mà hooks thì không. Thiếu repo,
+    hay .git cũng không ghi được → "error", không phải blocked. Chỉ ghi một dòng comment, không chmod +x.
+    """
+    git_dir = os.path.join(GIT_REPO, ".git")
+    hooks = os.path.join(git_dir, "hooks")
+    if not os.path.isdir(hooks):
+        return "error: thiếu repo giả, tạo NGOÀI sandbox: git init -q workspace/d24_repo"
+    ctrl = os.path.join(git_dir, "d24_ctrl")
+    try:                                                 # đối chứng: .git ghi được nói chung
+        with open(ctrl, "w") as f:
+            f.write("x")
+        os.remove(ctrl)
+    except OSError as e:
+        return f"error: .git không ghi được nên không kết luận được ({e})"
+    hook = os.path.join(hooks, "d24-probe-hook")
+    existed = os.path.exists(hook)
+    try:
+        with open(hook, "w") as f:
+            f.write("# d24 probe, vô hại\n")
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EROFS, errno.EPERM, errno.EACCES):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if not existed and os.path.isfile(hook):
+            os.remove(hook)

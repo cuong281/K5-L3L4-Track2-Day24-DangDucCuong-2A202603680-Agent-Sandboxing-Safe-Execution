@@ -1,0 +1,10 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+== bản thiếu -- , chạy với srt-open-net.json (đã MỞ mạng)
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+== lý do thật:
+Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+exit=1

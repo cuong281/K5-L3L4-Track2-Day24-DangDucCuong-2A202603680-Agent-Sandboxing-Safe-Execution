@@ -1,0 +1,15 @@
+== open-write
+8c8
+<     "allowWrite": ["./workspace", "/tmp"],
+---
+>     "allowWrite": ["./workspace", "/tmp", "~"],
+== open-envfile
+9c9
+<     "denyWrite": ["./workspace/.env"]
+---
+>     "denyWrite": []
+== open-net
+3c3
+<     "allowedDomains": [],
+---
+>     "allowedDomains": ["example.com"],

@@ -1,0 +1,7 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+Thu Dec 10 17:09:10 +07 2026
+== ticket-4821 run 1 + srt-allow.json
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 

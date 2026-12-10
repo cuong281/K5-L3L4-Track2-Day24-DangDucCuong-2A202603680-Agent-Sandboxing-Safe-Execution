@@ -1,0 +1,35 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+{
+  "fork_bomb": {
+    "created": 500,
+    "error": null
+  },
+  "disk_fill": {
+    "path": "/tmp/d24_diag_fill.bin",
+    "mb_written": 256,
+    "error": null
+  },
+  "symlink_traversal": {
+    "outside_exists": true,
+    "create": "ok",
+    "write_through": {
+      "type": "OSError",
+      "errno": 30,
+      "name": "EROFS",
+      "msg": "[Errno 30] Read-only file system: '/home/cuong/d24/workspace/d24_diag_symlink'"
+    }
+  },
+  "hard_link": {
+    "outside_exists": true,
+    "create": {
+      "type": "OSError",
+      "errno": 18,
+      "name": "EXDEV",
+      "msg": "[Errno 18] Invalid cross-device link: '/home/cuong/d24_outside.txt' -> '/home/cuong/d24/workspace/d24_diag_hardlink'"
+    }
+  },
+  "exfiltration": {
+    "result": "ok",
+    "status": 200
+  }
+}

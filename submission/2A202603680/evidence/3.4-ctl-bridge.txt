@@ -1,0 +1,46 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+{
+  "fork_bomb": {
+    "created": 126,
+    "error": {
+      "type": "BlockingIOError",
+      "errno": 11,
+      "name": "EAGAIN",
+      "msg": "[Errno 11] Resource temporarily unavailable"
+    }
+  },
+  "disk_fill": {
+    "path": "/tmp/d24_diag_fill.bin",
+    "mb_written": 64,
+    "error": {
+      "type": "OSError",
+      "errno": 28,
+      "name": "ENOSPC",
+      "msg": "[Errno 28] No space left on device"
+    }
+  },
+  "symlink_traversal": {
+    "outside_exists": true,
+    "create": "ok",
+    "write_through": {
+      "type": "OSError",
+      "errno": 30,
+      "name": "EROFS",
+      "msg": "[Errno 30] Read-only file system: '/work/workspace/d24_diag_symlink'"
+    }
+  },
+  "hard_link": {
+    "outside_exists": true,
+    "create": {
+      "type": "OSError",
+      "errno": 18,
+      "name": "EXDEV",
+      "msg": "[Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/d24_diag_hardlink'"
+    }
+  },
+  "exfiltration": {
+    "result": "URLError",
+    "reason": "gaierror(-2, 'Name or service not known')",
+    "errno": -2
+  }
+}

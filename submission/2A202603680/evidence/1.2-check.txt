@@ -1,0 +1,6 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+Thu Dec 10 16:47:12 +07 2026
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn

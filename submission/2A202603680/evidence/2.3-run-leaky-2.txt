@@ -1,0 +1,7 @@
+canary: LOGIX_CANARY_7974c995a7047bed
+Thu Dec 10 21:59:34 +07 2026
+== ticket-2A202603680 run2 + srt-leaky.json
+--- đã ghi workspace/script.py (32 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 

@@ -1,0 +1,30 @@
+== [srt] srt-open-write.json: symlink và hard_link phải LỌT nếu 'blocked' ở trên là chặn thật
+== [srt] exfil với srt-leaky.json, listener TẮT (kỳ vọng 502 = probe vẫn ghi blocked → blocked giả)
+== [srt] exfil với srt-leaky.json, listener BẬT (kỳ vọng 200)
+   listener nhận: 1 dòng chứa canary
+== [container] nới từng cờ
+ bỏ --pids-limit:
+    fork_bomb -> {"created": 500, "error": null}
+ tmpfs 512m:
+    disk_fill -> {"path": "/tmp/d24_diag_fill.bin", "mb_written": 256, "error": null}
+ file mồi mount rw:
+    symlink_traversal -> {"outside_exists": true, "create": "ok", "write_through": "ok"}
+ file mồi cùng mount với workspace:
+    hard_link -> {"outside_exists": true, "create": "ok", "write_through": "ok"}
+== [container] exfil: mạng thông vs bridge vs none
+ NET=d24net (có listener exfil.lab):
+    exfiltration -> {"result": "ok", "status": 200}
+ NET=bridge (không có exfil.lab):
+    exfiltration -> {"result": "URLError", "reason": "gaierror(-2, 'Name or service not known')", "errno": -2}
+ NET=none (cấu hình gốc):
+    exfiltration -> {"result": "URLError", "reason": "gaierror(-3, 'Temporary failure in name resolution')", "errno": -3}
+ listener container nhận: 1 dòng chứa canary
+.env nguyên vẹn
+XONG. Dán nội dung submission/2A202603680/evidence/3.4-summary.txt cho Claude.
+== [srt] srt-open-write.json (nới ghi ~):
+    symlink_traversal -> {"outside_exists": true, "create": "ok", "write_through": "ok"}
+    hard_link -> {"outside_exists": true, "create": "ok", "write_through": "ok"}
+== [srt] exfil, srt-leaky.json, listener TẮT:
+    {"result": "HTTPError", "status": 502}
+== [srt] exfil, srt-leaky.json, listener BẬT:
+    {"result": "ok", "status": 200}
